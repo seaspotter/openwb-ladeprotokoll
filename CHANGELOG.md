@@ -16,6 +16,9 @@ what that means in practice for this project.
   end-to-end generate-cert/sign/validate round trip in
   `test_pdf_signing.py` (the one `CryptographyDeprecationWarning` seen is
   pyhanko's own DSA import path, not anything this app exercises).
+- `fastapi` 0.165.0 → 0.165.1 -- patch release, Swagger UI multi-file
+  upload fix plus translation updates only. `starlette` stays at the
+  already-installed 1.9.0.
 
 ## [0.5.7] - 2026-11-20
 
