@@ -6,5 +6,5 @@ asyncpg==0.32.0
 weasyprint==70.0
 mcp==2.3.0
 python-multipart==0.0.34
-cryptography==50.0.2
+cryptography==51.0.1
 pyhanko==0.38.2

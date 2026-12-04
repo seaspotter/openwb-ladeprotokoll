@@ -7,6 +7,15 @@ what that means in practice for this project.
 ## [Unreleased]
 
 ### Changed
+- `cryptography` 50.0.2 → 51.0.1 -- a major version bump, checked against
+  its changelog for anything affecting `pdf_signing.py`'s X.509 usage
+  (plain RSA cert generation, `BasicConstraints`/`KeyUsage` only -- no
+  DSA, no SAN/`ExtendedKeyUsage`/`CertificatePolicies`, nothing the
+  version's stricter-parsing or PKCS#7-certificate-ordering changes
+  touch). Verified with the full test suite, including the real
+  end-to-end generate-cert/sign/validate round trip in
+  `test_pdf_signing.py` (the one `CryptographyDeprecationWarning` seen is
+  pyhanko's own DSA import path, not anything this app exercises).
 - `fastapi` 0.165.0 → 0.165.1 -- patch release, Swagger UI multi-file
   upload fix plus translation updates only. `starlette` stays at the
   already-installed 1.9.0.
