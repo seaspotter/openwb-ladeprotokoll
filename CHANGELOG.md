@@ -7,6 +7,11 @@ what that means in practice for this project.
 ## [Unreleased]
 
 ### Changed
+- `fastapi` 0.165.1 → 0.167.0 (further than Dependabot's own PR
+  proposed, which only reached 0.165.2) -- 0.165.2 through 0.167.0 are
+  all purely additive feature/fix releases (lifespan dependencies,
+  `Annotated` deps in `dependencies=` lists, an OTel logging fix), no
+  `starlette` floor change (stays at the already-installed 1.9.0).
 - `cryptography` 50.0.2 → 51.0.1 -- a major version bump, checked against
   its changelog for anything affecting `pdf_signing.py`'s X.509 usage
   (plain RSA cert generation, `BasicConstraints`/`KeyUsage` only -- no
