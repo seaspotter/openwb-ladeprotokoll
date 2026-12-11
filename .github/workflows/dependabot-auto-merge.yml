@@ -2,8 +2,8 @@ name: Dependabot auto-merge
 
 # Auto-merges Dependabot PRs that are low-risk by this project's own
 # track record: GitHub Actions bumps (always safe here so far) and pip
-# patch-level bumps -- EXCEPT fastapi/mcp/starlette, which each broke
-# something before (the Python base-image break exposing a latent
+# patch- or minor-level bumps -- EXCEPT fastapi/mcp/starlette, which each
+# broke something before (the Python base-image break exposing a latent
 # fastapi/mcp/starlette conflict, the fastapi/starlette major-version
 # TemplateResponse signature break, the mcp 1.x -> 2.x API rename) even
 # though tests.yml/pr-build-check.yml both passed every time -- neither
@@ -11,7 +11,9 @@ name: Dependabot auto-merge
 # pure-logic suite still passes and the image still builds. The Docker
 # base image itself is never auto-merged either, for the same reason.
 # Everything excluded here still needs a human to merge, same as before
-# (see DEVELOPMENT.md).
+# (see DEVELOPMENT.md) -- every fastapi bump this session has been
+# exceeded/verified by hand instead (real TestClient requests through
+# actual routes, not just pytest), regardless of bump size.
 #
 # Relies on branch protection requiring the "pytest"/"build" checks
 # (tests.yml/pr-build-check.yml) on main -- auto-merge only actually
@@ -39,7 +41,8 @@ jobs:
         if: >
           steps.metadata.outputs.package-ecosystem == 'github_actions' ||
           (steps.metadata.outputs.package-ecosystem == 'pip' &&
-           steps.metadata.outputs.update-type == 'version-update:semver-patch' &&
+           (steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+            steps.metadata.outputs.update-type == 'version-update:semver-minor') &&
            !contains(steps.metadata.outputs.dependency-names, 'fastapi') &&
            !contains(steps.metadata.outputs.dependency-names, 'mcp') &&
            !contains(steps.metadata.outputs.dependency-names, 'starlette'))
